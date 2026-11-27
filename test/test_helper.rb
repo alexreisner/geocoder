@@ -494,6 +494,14 @@ module Geocoder
       end
     end
 
+    require 'geocoder/lookups/ipwho'
+    class Ipwho
+      private
+      def default_fixture_filename
+        "ipwho_18_3_8_190"
+      end
+    end
+
     require 'geocoder/lookups/ipregistry'
     class Ipregistry
       private

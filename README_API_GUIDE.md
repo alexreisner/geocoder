@@ -711,6 +711,17 @@ A free-tier API access plan, which includes unlimited country-level geolocation 
 * **Limitations**: ?
 * **Notes**: To use Ipstack set `Geocoder.configure(ip_lookup: :ipstack, api_key: "your_ipstack_api_key")`. Supports the optional params: `:hostname`, `:security`, `:fields`, `:language` (see API documentation for details).
 
+### IPWho (`:ipwho`)
+
+* **API key**: required (free plan available, see https://www.ipwho.org/free-plan)
+* **Quota**: 2,000 lookups/day on the free plan - more with a paid plan, see https://www.ipwho.org/pricing
+* **Region**: world
+* **SSL support**: yes (required)
+* **Languages**: English
+* **Documentation**: https://www.ipwho.org/docs/gettingstarted/overview
+* **Terms of Service**: https://lavrox.com/legal/master-saas-agreement
+* **Limitations**: `city`, `state`, `state_code` and `postal_code` are `nil` for some IP addresses, and the coordinates are then less precise (`accuracy_radius` gives the radius in kilometers). For a few addresses, such as some anycast ones, the country and coordinates are `nil` too.
+
 ### MaxMind Legacy Web Services (`:maxmind`)
 
 * **API key**: required
