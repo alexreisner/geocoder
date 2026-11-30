@@ -99,7 +99,8 @@ module Geocoder
         :ipbase,
         :ip2location_io,
         :ip2location_lite,
-        :internetdata
+        :internetdata,
+        :ipwho
       ]
     end
 
