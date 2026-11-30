@@ -3,6 +3,14 @@ Changelog
 
 Major changes to Geocoder for each release. Please see the Git log for complete list of changes.
 
+1.8.7 (2026 Nov 30)
+-------------------
+* Add support for IPWho lookup (@methogit).
+* Add support for InternetData IP lookup (@UmanShahzad).
+* Update support for Mapbox v6 lookup (@takatea).
+* Drop support for Ruby <2.5.
+* Fix configuration options merging bug (@ihamzatarar).
+
 1.8.6 (2025 Sep 21)
 -------------------
 * Add support for IPInfo Lite lookup (thanks github.com/iltempo).
