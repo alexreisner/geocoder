@@ -22,10 +22,13 @@ class IpAddressTest < GeocoderTestCase
     assert Geocoder::IpAddress.new("0.0.0.0").internal?
     assert Geocoder::IpAddress.new("127.0.0.1").internal?
     assert Geocoder::IpAddress.new("::1").internal?
+    assert Geocoder::IpAddress.new("[::1]").internal?
+    assert Geocoder::IpAddress.new("[::1]:80").internal?
     assert Geocoder::IpAddress.new("172.19.0.1").internal?
     assert Geocoder::IpAddress.new("10.100.100.1").internal?
     assert Geocoder::IpAddress.new("192.168.0.1").internal?
     assert !Geocoder::IpAddress.new("232.65.123.234").internal?
+    assert !Geocoder::IpAddress.new("[3ffe:0b00:000:0000:0001:0000:0000:000a]:80").internal?
     assert !Geocoder::IpAddress.new("127 Main St.").internal?
     assert !Geocoder::IpAddress.new("John Doe\n127 Main St.\nAnywhere, USA").internal?
   end
@@ -34,10 +37,13 @@ class IpAddressTest < GeocoderTestCase
     assert Geocoder::IpAddress.new("0.0.0.0").loopback?
     assert Geocoder::IpAddress.new("127.0.0.1").loopback?
     assert Geocoder::IpAddress.new("::1").loopback?
+    assert Geocoder::IpAddress.new("[::1]").loopback?
+    assert Geocoder::IpAddress.new("[::1]:80").loopback?
     assert !Geocoder::IpAddress.new("172.19.0.1").loopback?
     assert !Geocoder::IpAddress.new("10.100.100.1").loopback?
     assert !Geocoder::IpAddress.new("192.168.0.1").loopback?
     assert !Geocoder::IpAddress.new("232.65.123.234").loopback?
+    assert !Geocoder::IpAddress.new("[3ffe:0b00:000:0000:0001:0000:0000:000a]:80").loopback?
     assert !Geocoder::IpAddress.new("127 Main St.").loopback?
     assert !Geocoder::IpAddress.new("John Doe\n127 Main St.\nAnywhere, USA").loopback?
   end
@@ -49,7 +55,10 @@ class IpAddressTest < GeocoderTestCase
     assert !Geocoder::IpAddress.new("0.0.0.0").private?
     assert !Geocoder::IpAddress.new("127.0.0.1").private?
     assert !Geocoder::IpAddress.new("::1").private?
+    assert !Geocoder::IpAddress.new("[::1]").private?
+    assert !Geocoder::IpAddress.new("[::1]:80").private?
     assert !Geocoder::IpAddress.new("232.65.123.234").private?
+    assert !Geocoder::IpAddress.new("[3ffe:0b00:000:0000:0001:0000:0000:000a]:80").private?
     assert !Geocoder::IpAddress.new("127 Main St.").private?
     assert !Geocoder::IpAddress.new("John Doe\n127 Main St.\nAnywhere, USA").private?
   end

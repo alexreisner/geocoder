@@ -21,16 +21,21 @@ module Geocoder
     end
 
     def loopback?
-      valid? and !!(self == "0.0.0.0" or self.match(/\A127\./) or self == "::1")
+      valid? and !!(raw_ip == "0.0.0.0" or raw_ip.match(/\A127\./) or raw_ip == "::1")
     end
 
     def private?
-      valid? && PRIVATE_IPS.any? { |ip| ip.include?(self) }
+      valid? && PRIVATE_IPS.any? { |ip| ip.include?(raw_ip) }
     end
 
     def valid?
-      ip = self[/(?<=\[)(.*?)(?=\])/] || self
-      !!((ip =~ Resolv::IPv4::Regex) || (ip =~ Resolv::IPv6::Regex))
+      !!((raw_ip =~ Resolv::IPv4::Regex) || (raw_ip =~ Resolv::IPv6::Regex))
+    end
+
+    private
+
+    def raw_ip
+      self[/(?<=\[)(.*?)(?=\])/] || self
     end
   end
 end
