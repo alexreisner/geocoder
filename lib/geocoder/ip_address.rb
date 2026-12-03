@@ -21,7 +21,7 @@ module Geocoder
     end
 
     def loopback?
-      valid? and !!(raw_ip == "0.0.0.0" or raw_ip.match(/\A127\./) or raw_ip == "::1")
+      valid? and !!(raw_ip == "0.0.0.0" or raw_ip.match(/\A127\./) or IPAddr.new(raw_ip) == IPAddr.new("::1"))
     end
 
     def private?

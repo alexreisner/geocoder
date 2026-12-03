@@ -39,6 +39,9 @@ class IpAddressTest < GeocoderTestCase
     assert Geocoder::IpAddress.new("::1").loopback?
     assert Geocoder::IpAddress.new("[::1]").loopback?
     assert Geocoder::IpAddress.new("[::1]:80").loopback?
+    assert Geocoder::IpAddress.new("0:0:0:0:0:0:0:1").loopback?
+    assert Geocoder::IpAddress.new("[0000:0000:0000:0000:0000:0000:0000:0001]:80").loopback?
+    assert !Geocoder::IpAddress.new("0:0:0:0:0:0:0:2").loopback?
     assert !Geocoder::IpAddress.new("172.19.0.1").loopback?
     assert !Geocoder::IpAddress.new("10.100.100.1").loopback?
     assert !Geocoder::IpAddress.new("192.168.0.1").loopback?
