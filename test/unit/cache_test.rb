@@ -99,6 +99,17 @@ class CacheTest < GeocoderTestCase
     assert_equal 0, lookup.cache.send(:keys).size
   end
 
+  def test_expire_all_only_removes_keys_with_prefix
+    Geocoder.configure(cache: {}, cache_options: {prefix: "geocoder:"})
+    lookup = Geocoder::Lookup.get(:nominatim)
+    lookup.cache['http://api.nominatim.com/'] = 'data'
+    store = lookup.cache.send(:store_service).send(:store)
+    store['unrelated-key'] = 'do not delete'
+    lookup.cache.expire(:all)
+    assert_equal 'do not delete', store['unrelated-key']
+    assert_nil lookup.cache['http://api.nominatim.com/']
+  end
+
   def test_cache_store_instance_is_used_directly
     store_service = Geocoder::CacheStore::Generic.new({}, {})
     cache = Geocoder::Cache.new(store_service, {})
