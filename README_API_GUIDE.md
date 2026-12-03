@@ -625,14 +625,16 @@ IP Address Lookups
 
 ### IP2Location (`:ip2location`)
 
-* **API key**: required (5,000 free credits given on signup; free demo key available for 20 queries per day)
-* **Quota**: up to 100k credits with paid API key
+This is the older IP2Location web service (`api.ip2location.com/v2`). For new projects, use `:ip2location_io` instead.
+
+* **API key**: required
+* **Quota**: paid credits (a short demo key is also available)
 * **Region**: world
 * **SSL support**: yes
 * **Languages**: English
 * **Documentation**: https://www.ip2location.com/web-service
 * **Terms of Service**: https://www.ip2location.com/web-service
-* **Notes**: With the non-free version, specify your desired package: `Geocoder.configure(ip2location: {package: "WSX"})` (see API documentation for package details).
+* **Notes**: This lookup talks to the older web service. For new projects, prefer `:ip2location_io`. With a paid web-service key, specify your desired package: `Geocoder.configure(ip2location: {package: "WSX"})` (see API documentation for package details).
 
 ### Ipdata.co (`:ipdata_co`)
 
@@ -784,8 +786,8 @@ A free-tier API access plan, which includes unlimited country-level geolocation 
 
 ### IP2Location.io (`:ip2location_io`)
 
-* **API key**: required (30,000 free queries given on FREE plan)
-* **Quota**: up to 600k queries with paid API key
+* **API key**: required (50,000 queries per month on the Free plan; attribution required)
+* **Quota**: higher monthly limits on paid plans
 * **Region**: world
 * **SSL support**: yes
 * **Languages**: English
@@ -864,13 +866,13 @@ You can replace `city` with `country` in any of the above tasks, generators, and
 
 This lookup provides methods for geocoding IP addresses without making a call to a remote API (improves speed and availability).
 
-* **API key**: none (requires a IP2Location or FREE IP2Location LITE binary database which can be downloaded from [IP2Location LITE](https://lite.ip2location.com/))
+* **API key**: none (requires an IP2Location or IP2Location LITE binary database, which can be downloaded from [IP2Location LITE](https://www.ip2location.com/register?id=lite))
 * **Quota**: none
 * **Region**: world
 * **SSL support**: N/A
 * **Languages**: English
-* **Documentation**: https://lite.ip2location.com/
-* **Terms of Service**: https://lite.ip2location.com/
+* **Documentation**: https://www.ip2location.com/register?id=lite
+* **Terms of Service**: CC BY-SA 4.0, attribution required
 * **Notes**: **You must download a binary database (BIN) file from IP2Location LITE and set the `:file` configuration option.** Set the path to the database file in your configuration:
 
     Geocoder.configure(
