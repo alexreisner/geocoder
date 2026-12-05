@@ -25,7 +25,7 @@ module Geocoder::CacheStore
     end
 
     def keys
-      store.keys
+      store.keys.select { |k| k.to_s.start_with?(prefix.to_s) }
     end
 
     def remove(key)
