@@ -320,6 +320,7 @@ Open source geocoding engine which can be self-hosted. There are multiple servic
 * **Notes**: Configure your self-hosted pelias with the `endpoint` option: `Geocoder.configure(lookup: :pelias, api_key: 'your_api_key', pelias: {endpoint: 'self.hosted/pelias'})`. Defaults to `localhost`.
     * [Geocode Earth](https://geocode.earth/cloud) - Cleared for Takeoff, Inc. (USA)
     * [Geoapify](https://www.geoapify.com/maps-geocoging-routing-on-premise-installations/) - Geoapify GmbH (Germany)
+    * [GridPin](https://gridpin.dev/geocoding-server) - open source offline geocoder with Pelias-compatible routes; for a local `gridpin serve` use `Geocoder.configure(lookup: :pelias, api_key: 'unused', use_https: false, pelias: {endpoint: 'localhost:8080/pelias'})`
 
 ### Photon (`:photon`)
 
