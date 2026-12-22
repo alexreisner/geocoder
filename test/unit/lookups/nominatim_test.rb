@@ -41,6 +41,12 @@ class NominatimTest < GeocoderTestCase
     assert_match %r(https://local\.com), query.url
   end
 
+  def test_http_for_self_hosted_instance
+    Geocoder.configure(use_https: false, nominatim: {host: "127.0.0.1:8080"})
+    query = Geocoder::Query.new("Bluffton, SC")
+    assert_match %r(\Ahttp://127\.0\.0\.1:8080/search\?), query.url
+  end
+
   def test_raises_exception_when_over_query_limit
     Geocoder.configure(:always_raise => [Geocoder::OverQueryLimitError])
     l = Geocoder::Lookup.get(:nominatim)

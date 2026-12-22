@@ -49,6 +49,17 @@ class PhotonTest < GeocoderTestCase
     assert_equal 'tourism=attraction', result.osm_tag
   end
 
+  def test_photon_uses_https_by_default
+    query = Geocoder::Query.new('Madison Square Garden, New York, NY')
+    assert_match %r{\Ahttps://photon\.komoot\.io/api\?}, query.url
+  end
+
+  def test_photon_http_for_self_hosted_instance
+    Geocoder.configure(use_https: false, photon: {host: '127.0.0.1:2322'})
+    query = Geocoder::Query.new('Madison Square Garden, New York, NY')
+    assert_match %r{\Ahttp://127\.0\.0\.1:2322/api\?}, query.url
+  end
+
   def test_photon_query_url_contains_language
     lookup = Geocoder::Lookup::Photon.new
     url = lookup.query_url(
