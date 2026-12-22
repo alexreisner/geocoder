@@ -1,0 +1,32 @@
+{
+  "attribution": [
+    {
+      "source": "openstreetmap",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ],
+  "results": [
+    {
+      "id": "mp_b3BlbnN0cmVldG1hcDphZGRyZXNzOnJlbGF0aW9uLzE4Nzk4NDI",
+      "type": "address",
+      "name": "10 Downing Street",
+      "label": "10 Downing Street, London, England, United Kingdom",
+      "lat": 51.50333,
+      "lon": -0.127603,
+      "address": {
+        "houseNumber": "10",
+        "street": "Downing Street",
+        "postalCode": "SW1A 2AA",
+        "locality": "London",
+        "region": "London",
+        "country": "United Kingdom",
+        "countryCode": "GB"
+      },
+      "websites": [
+        "https://www.gov.uk/government/organisations/prime-ministers-office-10-downing-street"
+      ],
+      "source": "openstreetmap"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "attribution": [
+    {
+      "source": "openstreetmap",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ],
+  "results": [
+    {
+      "id": "mp_b3BlbnN0cmVldG1hcDp2ZW51ZTpub2RlLzEzOTQ0MTAwMDM2",
+      "type": "venue",
+      "name": "Madison Square",
+      "label": "Madison Square, New York, NY, USA",
+      "lat": 40.744994,
+      "lon": -73.998204,
+      "address": {
+        "houseNumber": "266",
+        "street": "West 23rd Street",
+        "locality": "New York",
+        "region": "New York",
+        "regionCode": "NY",
+        "country": "United States",
+        "countryCode": "US"
+      },
+      "source": "openstreetmap"
+    }
+  ]
+}
