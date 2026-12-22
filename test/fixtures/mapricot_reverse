@@ -1,0 +1,34 @@
+{
+  "attribution": [
+    {
+      "source": "openstreetmap",
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ],
+  "results": [
+    {
+      "id": "mp_b3BlbnN0cmVldG1hcDphZGRyZXNzOm5vZGUvMTIzMjM5NzY0NTc",
+      "type": "address",
+      "name": "2 Penn Plaza",
+      "label": "2 Penn Plaza, New York, NY, USA",
+      "lat": 40.75079,
+      "lon": -73.993256,
+      "address": {
+        "houseNumber": "2",
+        "street": "Penn Plaza",
+        "postalCode": "10121",
+        "locality": "New York",
+        "region": "New York",
+        "regionCode": "NY",
+        "country": "United States",
+        "countryCode": "US"
+      },
+      "phones": [
+        "+1-646-370-1941"
+      ],
+      "distanceMeters": 38,
+      "source": "openstreetmap"
+    }
+  ]
+}

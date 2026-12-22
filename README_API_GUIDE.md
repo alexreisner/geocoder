@@ -258,6 +258,20 @@ The [Google Places Search API](https://developers.google.com/maps/documentation/
 * **Limitations**: ?
 * **Notes**: You can use the open (non-licensed) API by setting: `Geocoder.configure(mapquest: {open: true})` (defaults to licensed version)
 
+### Mapricot (`:mapricot`)
+
+* **API key**: required
+* **Key signup**: https://mapricot.com/
+* **Quota**: depends on plan (https://mapricot.com/pricing/)
+* **Region**: world
+* **SSL support**: yes
+* **Languages**: multiple
+* **Extra params**:
+    * `:country` - restrict forward geocoding to comma-separated country codes, e.g., `US,CA`
+    * `:focus` - bias forward results toward a `lat,lon` coordinate
+    * `:limit` - maximum number of results
+* **Documentation**: https://mapricot.com/docs/geocoding/
+
 ### Melissa Data (`:melissa_street`)
 
 * **API key**: required
