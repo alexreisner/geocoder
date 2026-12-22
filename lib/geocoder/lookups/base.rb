@@ -290,6 +290,10 @@ module Geocoder
         end
       end
 
+      def http_headers
+        configuration.http_headers
+      end
+
       ##
       # Make an HTTP(S) request to a geocoding API and
       # return the response object.
@@ -299,7 +303,7 @@ module Geocoder
         Geocoder.log(:debug, "Geocoder: HTTP request being made for #{uri.to_s}")
         http_client.start(uri.host, uri.port, use_ssl: use_ssl?, open_timeout: configuration.timeout, read_timeout: configuration.timeout) do |client|
           configure_ssl!(client) if use_ssl?
-          req = Net::HTTP::Get.new(uri.request_uri, configuration.http_headers)
+          req = Net::HTTP::Get.new(uri.request_uri, http_headers)
           if configuration.basic_auth[:user] and configuration.basic_auth[:password]
             req.basic_auth(
               configuration.basic_auth[:user],

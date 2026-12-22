@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "timeStamp": "2026-12-22T00:00:00Z",
+  "links": [
+    {
+      "href": "http://localhost:9895/search?q=Madison+Square+Garden&f=json",
+      "rel": "self",
+      "type": "application/geo+json",
+      "title": "Search"
+    }
+  ],
+  "numberReturned": 1,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.9935503, 40.7505247]
+      },
+      "properties": {
+        "display_name": "4 Pennsylvania Plaza, New York, NY 10001, US",
+        "score": 0.98,
+        "collection_id": "addresses",
+        "kind": "address",
+        "place_id": "wof:85977539",
+        "placetype": "address",
+        "placement": "rooftop",
+        "source": "openaddresses:us/ny",
+        "license": "CC0-1.0",
+        "components": {
+          "house_number": "4",
+          "street": "Pennsylvania Plaza",
+          "venue": "Madison Square Garden",
+          "dependent_locality": "Midtown",
+          "locality": "New York",
+          "subregion": "New York County",
+          "region": "New York",
+          "postcode": "10001",
+          "country_code": "US"
+        }
+      }
+    }
+  ]
+}
