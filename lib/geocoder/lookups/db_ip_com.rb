@@ -19,7 +19,7 @@ module Geocoder::Lookup
     private # ----------------------------------------------------------------
 
     def base_query_url(query)
-      "#{protocol}://api.db-ip.com/v2/#{configuration.api_key}/#{query.sanitized_text}?"
+      "#{protocol}://api.db-ip.com/v2/#{configuration.api_key}/#{CGI.escape(query.sanitized_text)}?"
     end
 
     ##

@@ -15,7 +15,7 @@ module Geocoder::Lookup
     private # ---------------------------------------------------------------
 
     def base_query_url(query)
-      url = "#{protocol}://api.internetdata.io/#{query.sanitized_text}"
+      url = "#{protocol}://api.internetdata.io/#{CGI.escape(query.sanitized_text)}"
       url << '?' if configuration.api_key
       url
     end
