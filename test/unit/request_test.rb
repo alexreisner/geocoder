@@ -75,6 +75,20 @@ class RequestTest < GeocoderTestCase
     assert_equal 'RD', req.safe_location.country_code
     assert_equal 'US', req.location.country_code
   end
+  def test_geocoder_spoofable_ip_with_ipv4_mapped_remote_addr
+    req = MockRequest.new({}, "::ffff:74.200.247.59")
+    assert_equal "74.200.247.59", req.geocoder_spoofable_ip
+  end
+  def test_geocoder_spoofable_ip_with_private_ipv4_mapped_x_forwarded_for
+    req = MockRequest.new({"HTTP_X_FORWARDED_FOR" => "::ffff:10.0.0.1"}, "74.200.247.59")
+    assert_equal "74.200.247.59", req.geocoder_spoofable_ip
+  end
+  def test_geocoder_remove_port_from_ipv4_mapped_addresses
+    expected_ips = ['::ffff:74.200.247.59', '::ffff:74.200.247.59', '64:ff9b::74.200.247.59']
+    ips = ['::ffff:74.200.247.59', '[::ffff:74.200.247.59]:8080', '64:ff9b::74.200.247.59']
+    req = MockRequest.new()
+    assert_equal expected_ips, req.send(:geocoder_remove_port_from_addresses, ips)
+  end
   def test_geocoder_remove_port_from_addresses_with_port
     expected_ips = ['127.0.0.1', '127.0.0.2', '127.0.0.3']
     ips = ['127.0.0.1:3000', '127.0.0.2:8080', '127.0.0.3:9292']

@@ -82,13 +82,13 @@ module Geocoder
 
     def geocoder_remove_port_from_addresses(ip_addresses)
       ip_addresses.map do |ip|
-        # IPv4
-        if ip.count('.') > 0
-          ip.split(':').first
         # IPv6 bracket notation
-        elsif match = ip.match(/\[(\S+)\]/)
+        if match = ip.match(/\[(\S+)\]/)
           match.captures.first
-        # IPv6 bare notation
+        # IPv4 with port; a bare IPv6 address may contain dots too
+        elsif ip.count('.') > 0 && ip.count(':') == 1
+          ip.split(':').first
+        # IPv4 without port and IPv6 bare notation
         else
           ip
         end
@@ -100,6 +100,8 @@ module Geocoder
       for ip in ip_addresses
         begin
           valid_ip = IPAddr.new(ip)
+          # ::ffff:1.2.3.4 is the IPv4 address 1.2.3.4 seen on a dual-stack socket
+          valid_ip = valid_ip.native if valid_ip.ipv4_mapped?
         rescue
           valid_ip = false
         end
