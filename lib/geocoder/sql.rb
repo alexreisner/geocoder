@@ -49,6 +49,11 @@ module Geocoder
       if sw_lng.to_f > ne_lng.to_f
         spans + "(#{lon_attr} BETWEEN #{sw_lng.to_f} AND 180 OR " +
         "#{lon_attr} BETWEEN -180 AND #{ne_lng.to_f})"
+      # handle box that ends beyond 180 longitude, eg at 181, which is -179
+      elsif sw_lng.to_f < -180 || ne_lng.to_f > 180
+        spans + "(" + [0, 360, -360].map { |offset|
+          "#{lon_attr} BETWEEN #{sw_lng.to_f + offset} AND #{ne_lng.to_f + offset}"
+        }.join(" OR ") + ")"
       else
         spans + "#{lon_attr} BETWEEN #{sw_lng.to_f} AND #{ne_lng.to_f}"
       end

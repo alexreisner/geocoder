@@ -12,6 +12,16 @@ class NearTest < GeocoderTestCase
     assert_match(/#{table_name}.latitude BETWEEN 0.9276\d* AND 1.0723\d* AND #{table_name}.longitude BETWEEN 1.9276\d* AND 2.0723\d* AND /, result[:conditions][0])
   end
 
+  def test_near_scope_options_looks_across_180_longitude_from_the_west
+    result = Place.send(:near_scope_options, 0.0, 179.9, 50, :units => :km)
+    assert_match(/longitude BETWEEN -180.54\d* AND -179.65\d*/, result[:conditions][0])
+  end
+
+  def test_near_scope_options_looks_across_180_longitude_from_the_east
+    result = Place.send(:near_scope_options, 0.0, -179.9, 50, :units => :km)
+    assert_match(/longitude BETWEEN 179.65\d* AND 180.54\d*/, result[:conditions][0])
+  end
+
   def test_near_scope_options_includes_radius_condition
     omit("Not applicable to unextended SQLite") if using_unextended_sqlite?
 
