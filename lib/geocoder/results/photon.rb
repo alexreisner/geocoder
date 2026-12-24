@@ -7,15 +7,7 @@ module Geocoder::Result
     end
 
     def address(_format = :full)
-      parts = []
-      parts << name if name
-      parts << street_address if street_address
-      parts << city
-      parts << state if state
-      parts << postal_code
-      parts << country
-
-      parts.join(', ')
+      [name, street_address, city, state, postal_code, country].compact.join(', ')
     end
 
     def street_address

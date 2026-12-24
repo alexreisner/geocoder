@@ -49,6 +49,14 @@ class PhotonTest < GeocoderTestCase
     assert_equal 'tourism=attraction', result.osm_tag
   end
 
+  def test_photon_address_skips_missing_properties
+    result = Geocoder.search('Berlin').first
+
+    assert_nil result.city
+    assert_nil result.postal_code
+    assert_equal 'Berlin, Berlin, Germany', result.address
+  end
+
   def test_photon_uses_https_by_default
     query = Geocoder::Query.new('Madison Square Garden, New York, NY')
     assert_match %r{\Ahttps://photon\.komoot\.io/api\?}, query.url
