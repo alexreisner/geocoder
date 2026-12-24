@@ -194,7 +194,7 @@ end
 
 ### For MongoDB-backed models:
 
-Please do not use Geocoder's `near` method. Instead use MongoDB's built-in [geospatial query language](https://docs.mongodb.org/manual/reference/command/geoNear/), which is faster. Mongoid also provides [a DSL](http://mongoid.github.io/en/mongoid/docs/querying.html#geo_near) for geospatial queries.
+Please do not use Geocoder's `near` method. Instead use MongoDB's built-in [geospatial query language](https://www.mongodb.com/docs/manual/reference/operator/aggregation/geoNear/), which is faster. Mongoid also provides [a DSL](https://www.mongodb.com/docs/mongoid/current/api/Mongoid/Criteria/Queryable/Selectable.html#geo_spatial-instance_method) for geospatial queries.
 
 
 Geocoding HTTP Requests
