@@ -828,9 +828,5 @@ Hotel.near("London, UK", 50).joins(:administrator).preload(:administrator)
 
 If anyone has a more elegant solution to this problem I am very interested in seeing it.
 
-### Using `near` with objects close to the 180th meridian
-
-The `near` method will not look across the 180th meridian to find objects close to a given point. In practice this is rarely an issue outside of New Zealand and certain surrounding islands. This problem does not exist with the zero-meridian. The problem is due to a shortcoming of the Haversine formula which Geocoder uses to calculate distances.
-
 
 Copyright :copyright: 2009-2021 Alex Reisner, released under the MIT license.
