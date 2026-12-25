@@ -79,6 +79,23 @@ class CalculationsTest < GeocoderTestCase
       Geocoder::Calculations.bounding_box(center, radius, :units => :km).map{ |i| (i * 100).round }
   end
 
+  def test_bounding_box_contains_the_whole_circle
+    center = [69.65, 18.96] # Tromso, NO
+    radius = 1000 # kilometers
+    box = Geocoder::Calculations.bounding_box(center, radius, :units => :km)
+    east = Geocoder::Calculations.endpoint(center, 65, radius, :units => :km)
+    west = Geocoder::Calculations.endpoint(center, -65, radius, :units => :km)
+    assert_operator east[1], :<, box[3]
+    assert_operator west[1], :>, box[1]
+  end
+
+  def test_bounding_box_contains_every_longitude_around_a_pole
+    [[89, 20], [-89, 20]].each do |center|
+      box = Geocoder::Calculations.bounding_box(center, 200, :units => :km)
+      assert_equal [-160.0, 200.0], [box[1], box[3]]
+    end
+  end
+
   def test_bounding_box_calculation_with_object
     center = [51, 7] # Cologne, DE
     radius = 10 # miles

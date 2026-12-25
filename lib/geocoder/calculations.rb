@@ -209,13 +209,16 @@ module Geocoder
     #
     def bounding_box(point, radius, options = {})
       lat,lon = extract_coordinates(point)
-      radius  = radius.to_f
-      [
-        lat - (radius / latitude_degree_distance(options[:units])),
-        lon - (radius / longitude_degree_distance(lat, options[:units])),
-        lat + (radius / latitude_degree_distance(options[:units])),
-        lon + (radius / longitude_degree_distance(lat, options[:units]))
-      ]
+      lat_delta = radius.to_f / latitude_degree_distance(options[:units])
+      if lat.abs + lat_delta < 90
+        # the circle is widest a bit closer to the pole than its center
+        lon_delta = to_degrees(
+          Math.asin(Math.sin(to_radians(lat_delta)) / Math.cos(to_radians(lat))))
+      else
+        # a pole is inside the circle, and with it every longitude
+        lon_delta = 180.0
+      end
+      [lat - lat_delta, lon - lon_delta, lat + lat_delta, lon + lon_delta]
     end
 
     ##
