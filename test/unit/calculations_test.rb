@@ -60,6 +60,14 @@ class CalculationsTest < GeocoderTestCase
     assert_equal [0.0, 0.5], Geocoder::Calculations.geographic_center([p1, p2])
   end
 
+  def test_geographic_center_ignores_objects_without_coordinates
+    p1 = [0, 0]
+    p2 = PlaceReverseGeocoded.new("Nowhere", nil, nil)
+    p3 = PlaceReverseGeocoded.new("Some Cold Place", 0, 1)
+    assert_equal [0.0, 0.5],
+      Geocoder::Calculations.geographic_center([p1, p2, "no results", p3])
+  end
+
 
   # --- bounding box ---
 
