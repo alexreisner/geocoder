@@ -22,6 +22,17 @@ class NearTest < GeocoderTestCase
     assert_match(/longitude BETWEEN 179.65\d* AND 180.54\d*/, result[:conditions][0])
   end
 
+  def test_near_scope_options_does_not_change_given_options
+    options = {:units => :km}.freeze
+    assert_nothing_raised { Place.send(:near_scope_options, 1.0, 2.0, 5, options) }
+  end
+
+  def test_nearbys_does_not_change_given_options
+    place = Class.new(PlaceReverseGeocoded){ def self.near(*args); args; end }.new("Madison Square Garden", 40.75, -73.99)
+    place.id = 1
+    assert_equal [place, 5, {:units => :km, :exclude => place}], place.nearbys(5, {:units => :km}.freeze)
+  end
+
   def test_near_scope_options_includes_radius_condition
     omit("Not applicable to unextended SQLite") if using_unextended_sqlite?
 
