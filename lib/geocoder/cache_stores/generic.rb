@@ -29,7 +29,7 @@ module Geocoder::CacheStore
     end
 
     def remove(key)
-      store.delete(key)
+      store.delete(key_for(key))
     end
   end
 end

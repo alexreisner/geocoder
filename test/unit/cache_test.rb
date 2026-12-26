@@ -193,6 +193,18 @@ class CacheTest < GeocoderTestCase
     assert_nil cache["http://example.com/"]
   end
 
+  def test_expire_single_url_adds_prefix
+    [
+      Geocoder::CacheStore::Generic.new({}, {prefix: "geocoder:"}),
+      Geocoder::CacheStore::Redis.new(RedisLikeStore.new, {prefix: "geocoder:"})
+    ].each do |store_service|
+      cache = Geocoder::Cache.new(store_service, {})
+      cache["http://example.com/"] = "data"
+      cache.expire("http://example.com/")
+      assert_nil cache["http://example.com/"]
+    end
+  end
+
   def test_generic_cache_store_instance_expire_single_url
     store_service = Geocoder::CacheStore::Generic.new({}, {})
     cache = Geocoder::Cache.new(store_service, {})
