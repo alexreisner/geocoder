@@ -12,27 +12,27 @@ module Geocoder::Result
 
     def city
       return '' unless @data['adm_div']
-      @data['adm_div'].select{|u| u["type"] == "city"}.first.try(:[], 'name') || ''
+      @data['adm_div'].select{|u| u["type"] == "city"}.first&.dig('name') || ''
     end
 
     def region
       return '' unless @data['adm_div']
-      @data['adm_div'].select{|u| u["type"] == "region"}.first.try(:[], 'name') || ''
+      @data['adm_div'].select{|u| u["type"] == "region"}.first&.dig('name') || ''
     end
 
     def country
       return '' unless @data['adm_div']
-      @data['adm_div'].select{|u| u["type"] == "country"}.first.try(:[], 'name') || ''
+      @data['adm_div'].select{|u| u["type"] == "country"}.first&.dig('name') || ''
     end
 
     def district
       return '' unless @data['adm_div']
-      @data['adm_div'].select{|u| u["type"] == "district"}.first.try(:[], 'name') || ''
+      @data['adm_div'].select{|u| u["type"] == "district"}.first&.dig('name') || ''
     end
 
     def district_area
       return '' unless @data['adm_div']
-      @data['adm_div'].select{|u| u["type"] == "district_area"}.first.try(:[], 'name') || ''
+      @data['adm_div'].select{|u| u["type"] == "district_area"}.first&.dig('name') || ''
     end
 
     def street_address

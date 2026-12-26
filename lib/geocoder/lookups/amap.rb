@@ -27,9 +27,9 @@ module Geocoder::Lookup
       return [] unless doc = fetch_data(query)
       case [doc['status'], doc['info']]
       when ['1', 'OK']
-        return doc['regeocodes'] unless doc['regeocodes'].blank?
-        return [doc['regeocode']] unless doc['regeocode'].blank?
-        return doc['geocodes'] unless doc['geocodes'].blank?
+        return doc['regeocodes'] if doc['regeocodes']&.any?
+        return [doc['regeocode']] if doc['regeocode']&.any?
+        return doc['geocodes'] if doc['geocodes']&.any?
       when ['0', 'INVALID_USER_KEY']
         raise_error(Geocoder::InvalidApiKey, "invalid api key") ||
           Geocoder.log(:warn, "#{self.name} Geocoding API error: invalid api key.")
