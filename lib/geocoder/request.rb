@@ -55,7 +55,11 @@ module Geocoder
       # to be called on every request in a lot of applications.
       GEOCODER_CANDIDATE_HEADERS.each do |header|
         if @env.has_key? header
-          addrs = geocoder_split_ip_addresses(@env[header])
+          addrs = if header == 'HTTP_FORWARDED'
+                    geocoder_split_forwarded_header(@env[header])
+                  else
+                    geocoder_split_ip_addresses(@env[header])
+                  end
           addrs = geocoder_remove_port_from_addresses(addrs)
           addrs = geocoder_reject_non_ipv4_addresses(addrs)
           addrs = geocoder_reject_trusted_ip_addresses(addrs)
@@ -70,6 +74,14 @@ module Geocoder
 
     def geocoder_split_ip_addresses(ip_addresses)
       ip_addresses ? ip_addresses.strip.split(/[,\s]+/) : []
+    end
+
+    # the standard Forwarded header (RFC 7239) has the IPs in "for" pairs:
+    #   for=192.0.2.60;proto=http, for="[2001:db8:cafe::17]:4711"
+    #   "for=unknown" and names like "for=_hidden" are skipped
+    def geocoder_split_forwarded_header(forwarded)
+      return geocoder_split_ip_addresses(forwarded) unless forwarded.to_s.include?('=')
+      forwarded.scan(/(?:\A|[;,\s])for="?([\h.:\[\]]+)/i).flatten
     end
 
     # use Rack's trusted_proxy?() method to filter out IPs that have
