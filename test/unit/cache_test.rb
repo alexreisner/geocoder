@@ -185,6 +185,15 @@ class CacheTest < GeocoderTestCase
     assert_equal({ex: 120}, redis_like_store.last_set_options)
   end
 
+  def test_cache_store_instance_without_expiration
+    redis_like_store = RedisLikeStore.new
+    store_service = Geocoder::CacheStore::Redis.new(redis_like_store, {})
+    cache = Geocoder::Cache.new(store_service, {})
+    cache["http://example.com/"] = "data"
+    assert_equal "data", cache["http://example.com/"]
+    assert_equal({}, redis_like_store.last_set_options)
+  end
+
   def test_cache_store_instance_expire_single_url
     store_service = Geocoder::CacheStore::Redis.new(RedisLikeStore.new, {})
     cache = Geocoder::Cache.new(store_service, {})
