@@ -171,6 +171,27 @@ class CalculationsTest < GeocoderTestCase
     end
   end
 
+  def test_bearing_between_does_not_modify_options
+    options = {}
+    linear = Geocoder::Calculations.bearing_between([40, -74], [50, -85], options)
+    assert_equal({}, options)
+    Geocoder.configure(:distances => :spherical)
+    spherical = Geocoder::Calculations.bearing_between([40, -74], [50, -85], options)
+    assert_not_equal linear.round, spherical.round
+    assert_nothing_raised do
+      Geocoder::Calculations.bearing_between([40, -74], [50, -85], {}.freeze)
+    end
+  end
+
+  def test_bearing_to_and_from_do_not_modify_options
+    l = PlaceReverseGeocoded.new(*reverse_geocoded_object_params(:msg))
+    options = {}.freeze
+    assert_nothing_raised do
+      l.bearing_to([50,-85], options)
+      l.bearing_from([50,-85], options)
+    end
+  end
+
   def test_spherical_bearing_to
     l = PlaceReverseGeocoded.new(*reverse_geocoded_object_params(:msg))
     assert_equal 324, l.bearing_to([50,-85], :method => :spherical).round
