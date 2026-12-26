@@ -199,6 +199,12 @@ class CalculationsTest < GeocoderTestCase
     end
   end
 
+  def test_linear_bearing_across_180_degrees_longitude
+    assert_in_delta 90, Geocoder::Calculations.bearing_between([0,179], [0,-179], :method => :linear)
+    assert_in_delta 270, Geocoder::Calculations.bearing_between([0,-179], [0,179], :method => :linear)
+    assert_in_delta 45, Geocoder::Calculations.bearing_between([-1,179.5], [0,-179.5], :method => :linear)
+  end
+
   def test_bearing_between_does_not_modify_options
     options = {}
     linear = Geocoder::Calculations.bearing_between([40, -74], [50, -85], options)

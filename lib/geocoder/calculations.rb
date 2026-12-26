@@ -137,6 +137,10 @@ module Geocoder
 
       case method
       when :linear
+        # go the short way around when crossing 180 degrees longitude
+        dlon -= 2 * Math::PI if dlon > Math::PI
+        dlon += 2 * Math::PI if dlon < -Math::PI
+
         y = dlon
         x = dlat
 

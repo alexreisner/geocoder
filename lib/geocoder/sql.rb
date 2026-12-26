@@ -74,9 +74,13 @@ module Geocoder
       degrees_per_radian = Geocoder::Calculations::DEGREES_PER_RADIAN
       case options[:bearing] || Geocoder.config.distances
       when :linear
+        dlon = "(#{lon_attr} - #{longitude.to_f})"
+        # go the short way around when crossing 180 degrees longitude
+        dlon = "(CASE WHEN #{dlon} > 180 THEN #{dlon} - 360 " +
+          "WHEN #{dlon} < -180 THEN #{dlon} + 360 ELSE #{dlon} END)"
         "MOD(CAST(" +
           "(ATAN2( " +
-            "((#{lon_attr} - #{longitude.to_f}) / #{degrees_per_radian}), " +
+            "(#{dlon} / #{degrees_per_radian}), " +
             "((#{lat_attr} - #{latitude.to_f}) / #{degrees_per_radian})" +
           ") * #{degrees_per_radian}) + 360 " +
         "AS decimal), 360)"
