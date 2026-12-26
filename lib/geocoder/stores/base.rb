@@ -37,7 +37,7 @@ module Geocoder
       # ways of specifying the point.
       #
       def bearing_to(point, options = {})
-        options[:method] ||= self.class.geocoder_options[:method]
+        options = options.merge(method: options[:method] || self.class.geocoder_options[:method])
         return nil unless geocoded?
         Geocoder::Calculations.bearing_between(
           to_coordinates, point, options)
@@ -49,7 +49,7 @@ module Geocoder
       # ways of specifying the point.
       #
       def bearing_from(point, options = {})
-        options[:method] ||= self.class.geocoder_options[:method]
+        options = options.merge(method: options[:method] || self.class.geocoder_options[:method])
         return nil unless geocoded?
         Geocoder::Calculations.bearing_between(
           point, to_coordinates, options)

@@ -118,8 +118,8 @@ module Geocoder
     def bearing_between(point1, point2, options = {})
 
       # set default options
-      options[:method] ||= Geocoder.config.distances
-      options[:method] = :linear unless options[:method] == :spherical
+      method = options[:method] || Geocoder.config.distances
+      method = :linear unless method == :spherical
 
       # convert to coordinate arrays
       point1 = extract_coordinates(point1)
@@ -133,7 +133,7 @@ module Geocoder
       dlat = point2[0] - point1[0]
       dlon = point2[1] - point1[1]
 
-      case options[:method]
+      case method
       when :linear
         y = dlon
         x = dlat
