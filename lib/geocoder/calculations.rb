@@ -96,6 +96,8 @@ module Geocoder
 
       a = (Math.sin(dlat / 2))**2 + Math.cos(point1[0]) *
           (Math.sin(dlon / 2))**2 * Math.cos(point2[0])
+      # rounding can take this just above 1 for points on opposite sides of Earth
+      a = 1.0 if a > 1
       c = 2 * Math.atan2( Math.sqrt(a), Math.sqrt(1-a))
       c * earth_radius(options[:units])
     end
