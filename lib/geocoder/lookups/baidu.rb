@@ -31,7 +31,7 @@ module Geocoder::Lookup
       return [] unless doc = fetch_data(query)
       case doc['status']
       when 0
-        return [doc[content_key]] unless doc[content_key].blank?
+        return [doc[content_key]] unless doc[content_key].nil? || doc[content_key].empty?
       when 1, 3, 4
         raise_error(Geocoder::Error, "server error.") ||
           Geocoder.log(:warn, "#{name} Geocoding API error: server error.")
