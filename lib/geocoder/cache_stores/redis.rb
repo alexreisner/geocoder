@@ -8,7 +8,7 @@ module Geocoder::CacheStore
     end
 
     def write(url, value, expire = @expiration)
-      if expire.present?
+      if expire
         store.set key_for(url), value, ex: expire
       else
         store.set key_for(url), value
