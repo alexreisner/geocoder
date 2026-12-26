@@ -244,21 +244,14 @@ module Geocoder
     def random_point_near(center, radius, options = {})
       random = Random.new(options[:seed] || Random.new_seed)
 
-      # convert to coordinate arrays
-      center = extract_coordinates(center)
+      # random heading in degrees
+      heading = 360 * random.rand
 
-      earth_circumference = 2 * Math::PI * earth_radius(options[:units])
-      max_degree_delta =  360.0 * (radius / earth_circumference)
-
-      # random bearing in radians
-      theta = 2 * Math::PI * random.rand
-
-      # random radius, use the square root to ensure a uniform
+      # random distance, use the square root to ensure a uniform
       # distribution of points over the circle
-      r = Math.sqrt(random.rand) * max_degree_delta
+      distance = Math.sqrt(random.rand) * radius
 
-      delta_lat, delta_long = [r * Math.cos(theta), r * Math.sin(theta)]
-      [center[0] + delta_lat, center[1] + delta_long]
+      endpoint(center, heading, distance, :units => options[:units])
     end
 
     ##
@@ -290,6 +283,9 @@ module Geocoder
 
       end_lon = lon+Math.atan2(Math.sin(heading)*Math.sin(distance/radius)*Math.cos(lat),
                     Math.cos(distance/radius)-Math.sin(lat)*Math.sin(end_lat))
+
+      # keep the longitude between -180 and 180
+      end_lon = (end_lon + 3 * Math::PI) % (2 * Math::PI) - Math::PI
 
       to_degrees [end_lat, end_lon]
     end
