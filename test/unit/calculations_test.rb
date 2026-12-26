@@ -141,6 +141,24 @@ class CalculationsTest < GeocoderTestCase
     end
   end
 
+  def test_random_points_cover_the_whole_circle
+    center = [60, 25]
+    distances = (1..500).map do |seed|
+      point = Geocoder::Calculations.random_point_near(center, 100, :units => :km, :seed => seed)
+      assert Geocoder::Calculations.distance_between(center, point, :units => :km) <= 100
+      due_east_or_west = [center[0], point[1]]
+      Geocoder::Calculations.distance_between(center, due_east_or_west, :units => :km)
+    end
+    assert distances.max > 90, "Expected points up to 100 km east or west, but got #{distances.max}"
+  end
+
+  def test_random_point_near_180th_meridian
+    (1..100).each do |seed|
+      _, lon = Geocoder::Calculations.random_point_near([10, 179.9], 100, :seed => seed)
+      assert lon.between?(-180, 180), "Expected a longitude from -180 to 180 but got #{lon}"
+    end
+  end
+
   # --- bearing ---
 
   def test_compass_points
@@ -256,6 +274,29 @@ class CalculationsTest < GeocoderTestCase
     assert !Geocoder::Calculations.coordinates_present?(3.23, nil)
   end
 
+  # --- endpoint ---
+
+  def test_endpoint
+    startpoint = [45.0906, 7.6596]
+    [[30, 10], [120, 50], [225, 75], [359, 100]].each do |heading, distance|
+      endpoint = Geocoder::Calculations.endpoint(startpoint, heading, distance)
+      assert_in_delta distance,
+        Geocoder::Calculations.distance_between(startpoint, endpoint), 1E-5
+      assert_in_delta heading,
+        Geocoder::Calculations.bearing_between(startpoint, endpoint, :method => :spherical), 1E-2
+    end
+  end
+
+  def test_endpoint_across_180th_meridian
+    lat, lon = Geocoder::Calculations.endpoint([0, 179], 90, 500, :units => :km)
+    assert_in_delta 0, lat, 1E-9
+    assert_in_delta(-176.5034, lon, 1E-4)
+
+    lat, lon = Geocoder::Calculations.endpoint([0, -179], 270, 500, :units => :km)
+    assert_in_delta 0, lat, 1E-9
+    assert_in_delta 176.5034, lon, 1E-4
+  end
+
   private # ------------------------------------------------------------------
 
   def assert_nan_coordinates?(value)
@@ -264,19 +305,5 @@ class CalculationsTest < GeocoderTestCase
       value[0].nan? &&
       value[1].nan?,
       "Expected value to be [NaN, NaN] but was #{value}"
-  end
-
-  def test_endpoint
-    # test 5 time with random coordinates and headings
-    [0..5].each do |i|
-      rheading = [*0..359].sample
-      rdistance = [*0..100].sample
-      startpoint = [45.0906, 7.6596]
-      endpoint = Geocoder::Calculations.endpoint(startpoint, rheading, rdistance)
-      assert_in_delta rdistance, 
-        Geocoder::Calculations.distance_between(startpoint, endpoint, :method => :spherical), 1E-5
-      assert_in_delta rheading, 
-        Geocoder::Calculations.bearing_between(startpoint, endpoint, :method => :spherical), 1E-2
-    end
   end
 end
