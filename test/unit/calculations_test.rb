@@ -26,6 +26,16 @@ class CalculationsTest < GeocoderTestCase
 
   # --- distance between ---
 
+  def test_distance_between_opposite_points
+    half_circumference = Math::PI * Geocoder::Calculations.earth_radius(:km)
+    [[-81.3, -29], [6.9, 79.9], [51.5, -0.1], [0, 0], [90, 0]].each do |lat, lon|
+      distance = Geocoder::Calculations.distance_between(
+        [lat, lon], [-lat, lon + 180], :units => :km
+      )
+      assert_in_delta half_circumference, distance, 1E-3
+    end
+  end
+
   def test_distance_between_in_miles
     assert_equal 69, Geocoder::Calculations.distance_between([0,0], [0,1]).round
     la_to_ny = Geocoder::Calculations.distance_between([34.05,-118.25], [40.72,-74]).round
