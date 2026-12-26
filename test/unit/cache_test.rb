@@ -29,6 +29,7 @@ class CacheTest < GeocoderTestCase
   end
 
   def setup
+    super
     @tempfile = Tempfile.new("log")
     @logger = Logger.new(@tempfile.path)
     Geocoder.configure(logger: @logger)
@@ -90,6 +91,65 @@ class CacheTest < GeocoderTestCase
     assert_false lookup.instance_variable_get(:@cache_hit)
   end
 
+  def test_unparseable_response_is_not_cached
+    lookup, bodies = lookup_with_responses(:nominatim, "invalid json", fixture(:nominatim))
+    assert_equal [], lookup.search("74.200.247.59")
+    assert_next_response_is_cached(lookup, bodies)
+  end
+
+  def test_unparseable_response_with_raising_is_not_cached
+    lookup, bodies = lookup_with_responses(:nominatim, "invalid json", fixture(:nominatim))
+    Geocoder.configure(always_raise: :all)
+    assert_raises(Geocoder::ResponseParseError) { lookup.search("74.200.247.59") }
+    assert_next_response_is_cached(lookup, bodies)
+  end
+
+  def test_response_rejected_by_parser_of_lookup_is_not_cached
+    {
+      geocoder_ca: "invalid jsonp",
+      nominatim: "Bandwidth limit exceeded",
+      ipapi_com: "invalid json",
+      freegeoip: "<html><title>404 Not Found</title></html>"
+    }.each do |l, body|
+      lookup, bodies = lookup_with_responses(l, body, fixture(l))
+      assert_equal [], lookup.search("74.200.247.59")
+      assert_next_response_is_cached(lookup, bodies)
+    end
+  end
+
+  def test_malformed_csv_response_is_not_cached
+    lookup, bodies = lookup_with_responses(:maxmind, '<a href="/">', fixture(:maxmind))
+    assert_raises(CSV::MalformedCSVError) { lookup.search("74.200.247.59") }
+    assert_next_response_is_cached(lookup, bodies)
+  end
+
+  def test_response_is_cached_with_original_encoding
+    lookup, _ = lookup_with_responses(:maxmind, fixture(:maxmind).b)
+    cache = Geocoder.config.cache
+    # copy values like an external store does
+    cache.define_singleton_method(:[]=) { |key, value| store(key, value.dup) }
+    lookup.search("74.200.247.59")
+    assert_equal [Encoding::BINARY], cache.values.map(&:encoding)
+  end
+
+  def test_response_is_cached_with_key_of_its_request
+    lookup, _ = lookup_with_responses(:nominatim, fixture(:nominatim))
+    Geocoder.configure(language: :en)
+    original = lookup.method(:make_api_request)
+    lookup.define_singleton_method(:make_api_request) do |query|
+      Geocoder.configure(language: :fr)
+      original.call(query)
+    end
+    lookup.search("74.200.247.59")
+    assert_match(/accept-language=en/, Geocoder.config.cache.keys.first)
+  end
+
+  def test_empty_result_is_cached
+    lookup, bodies = lookup_with_responses(:nominatim, "[]", fixture(:nominatim))
+    2.times { assert_equal [], lookup.search("74.200.247.59") }
+    assert_equal 1, bodies.size, "Empty result was not cached."
+  end
+
   def test_expire_all_urls
     Geocoder.configure(cache: {}, cache_options: {prefix: "geocoder:"})
     lookup = Geocoder::Lookup.get(:nominatim)
@@ -139,5 +199,33 @@ class CacheTest < GeocoderTestCase
     cache["http://example.com/"] = "data"
     cache.expire("http://example.com/")
     assert_nil cache["http://example.com/"]
+  end
+
+  private # ------------------------------------------------------------------
+
+  ##
+  # New lookup that uses up the given response bodies, one per request.
+  #
+  def lookup_with_responses(name, *bodies)
+    Geocoder.configure(cache: {}, lookup: name, ip_lookup: name)
+    set_api_key!(name)
+    lookup = Geocoder::Lookup.get(name).class.new
+    lookup.define_singleton_method(:make_api_request) do |_query|
+      MockHttpResponse.new(body: bodies.shift, code: 200)
+    end
+    [lookup, bodies]
+  end
+
+  def fixture(name)
+    lookup = Geocoder::Lookup.get(name)
+    lookup.send(:read_fixture, lookup.send(:default_fixture_filename)).body
+  end
+
+  def assert_next_response_is_cached(lookup, bodies)
+    [false, true].each do |cache_hit|
+      results = lookup.search("74.200.247.59")
+      assert_equal cache_hit, results.first&.cache_hit, "Lookup #{lookup.name}"
+    end
+    assert_equal [], bodies
   end
 end

@@ -263,7 +263,9 @@ module Geocoder
             end
           end
 
-          if cache and valid_response?(response)
+          # A proxy's error page can have a 2xx status, so only cache what the
+          # lookup can parse. Use a copy as parsers may change the encoding.
+          if cache and valid_response?(response) and parse_raw_data(body.dup)
             cache[key] = body
           end
           @cache_hit = false
