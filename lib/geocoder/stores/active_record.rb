@@ -115,6 +115,7 @@ module Geocoder::Store
       #                        default is 0.0
       #
       def near_scope_options(latitude, longitude, radius = 20, options = {})
+        options = options.dup
         if options[:units]
           options[:units] = options[:units].to_sym
         end
@@ -287,7 +288,7 @@ module Geocoder::Store
     #
     def nearbys(radius = 20, options = {})
       return nil unless geocoded?
-      options.merge!(:exclude => self) unless send(self.class.primary_key).nil?
+      options = options.merge(:exclude => self) unless send(self.class.primary_key).nil?
       self.class.near(self, radius, options)
     end
 
