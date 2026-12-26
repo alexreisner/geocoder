@@ -4,8 +4,8 @@ module Geocoder::Result
   class Amap < Base
 
     def coordinates
-      location = @data['location'] || @data['roadinters'].try(:first).try(:[], 'location') \
-        || address_components.try(:[], 'streetNumber').try(:[], 'location')
+      location = @data['location'] || @data.dig('roadinters', 0, 'location') \
+        || address_components.dig('streetNumber', 'location')
       location.to_s.split(",").reverse.map(&:to_f)
     end
 
@@ -35,12 +35,12 @@ module Geocoder::Result
       elsif address_components['township'] != []
         return address_components["township"]
       else
-        return @data['street'] || address_components['streetNumber'].try(:[], 'street')
+        return @data['street'] || address_components.dig('streetNumber', 'street')
       end
     end
 
     def street_number
-      @data['number'] || address_components['streetNumber'].try(:[], 'number')
+      @data['number'] || address_components.dig('streetNumber', 'number')
     end
 
     def formatted_address
