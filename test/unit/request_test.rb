@@ -83,6 +83,24 @@ class RequestTest < GeocoderTestCase
     req = MockRequest.new({"HTTP_X_FORWARDED_FOR" => "::ffff:10.0.0.1"}, "74.200.247.59")
     assert_equal "74.200.247.59", req.geocoder_spoofable_ip
   end
+  def test_geocoder_spoofable_ip_with_forwarded
+    {
+      'for=74.200.247.59' => '74.200.247.59',
+      'proto=https;For="74.200.247.59:4711";by=203.0.113.43' => '74.200.247.59',
+      'for=10.0.0.1, for=74.200.247.59;proto=http,for=74.200.247.60' => '74.200.247.59',
+      'for="[2001:db8:cafe::17]:4711";proto=https' => '2001:db8:cafe::17',
+      '74.200.247.59, 74.200.247.60' => '74.200.247.59'
+    }.each do |header, ip|
+      req = MockRequest.new({"HTTP_FORWARDED" => header}, "74.200.247.61")
+      assert_equal ip, req.geocoder_spoofable_ip, header
+    end
+  end
+  def test_geocoder_spoofable_ip_with_forwarded_without_ip
+    ['for=unknown', 'for=_hidden;proto=https', 'proto=https;host=example.com'].each do |header|
+      req = MockRequest.new({"HTTP_FORWARDED" => header}, "74.200.247.61")
+      assert_equal "74.200.247.61", req.geocoder_spoofable_ip, header
+    end
+  end
   def test_geocoder_remove_port_from_ipv4_mapped_addresses
     expected_ips = ['::ffff:74.200.247.59', '::ffff:74.200.247.59', '64:ff9b::74.200.247.59']
     ips = ['::ffff:74.200.247.59', '[::ffff:74.200.247.59]:8080', '64:ff9b::74.200.247.59']
