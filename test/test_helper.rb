@@ -755,6 +755,20 @@ class PlaceWithCustomLookupProc < ActiveRecord::Base
   end
 end
 
+class PlaceWithCustomIpLookup < ActiveRecord::Base
+  geocoded_by :address, :ip_lookup => :freegeoip do |obj,results|
+    if result = results.first
+      obj.result_class = result.class
+    end
+  end
+
+  def initialize(name, address)
+    super()
+    write_attribute :name, name
+    write_attribute :address, address
+  end
+end
+
 class PlaceReverseGeocodedWithCustomLookup < ActiveRecord::Base
   reverse_geocoded_by :latitude, :longitude, :lookup => :nominatim do |obj,results|
     if result = results.first

@@ -18,6 +18,7 @@ module Geocoder
           :units         => options[:units],
           :method        => options[:method],
           :lookup        => options[:lookup],
+          :ip_lookup     => options[:ip_lookup],
           :language      => options[:language],
           :params        => options[:params]
         )
@@ -36,6 +37,7 @@ module Geocoder
           :units           => options[:units],
           :method          => options[:method],
           :lookup          => options[:lookup],
+          :ip_lookup       => options[:ip_lookup],
           :language        => options[:language],
           :params          => options[:params]
         )

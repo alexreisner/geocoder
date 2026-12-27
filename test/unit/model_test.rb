@@ -39,4 +39,9 @@ class ModelTest < GeocoderTestCase
     PlaceReverseGeocoded.reverse_geocoded_by :latitude, :longitude, params: params
     assert_equal params,     PlaceReverseGeocoded.geocoder_options[:params]
   end
+
+  def test_ip_lookup
+    PlaceReverseGeocoded.reverse_geocoded_by :latitude, :longitude, ip_lookup: :freegeoip
+    assert_equal :freegeoip, PlaceReverseGeocoded.geocoder_options[:ip_lookup]
+  end
 end
