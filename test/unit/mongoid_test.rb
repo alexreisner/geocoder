@@ -31,6 +31,16 @@ class MongoidTest < GeocoderTestCase
     assert_equal 69, p.distance_to([0,1]).round
   end
 
+  def test_query_options
+    options = {:ip_lookup => :freegeoip, :params => {:include => "cios2"}}
+
+    PlaceUsingMongoid.geocoded_by :address, options.merge(:coordinates => :location)
+    assert_equal options, PlaceUsingMongoid.geocoder_options.slice(:ip_lookup, :params)
+
+    PlaceUsingMongoidReverseGeocoded.reverse_geocoded_by :coordinates, options
+    assert_equal options, PlaceUsingMongoidReverseGeocoded.geocoder_options.slice(:ip_lookup, :params)
+  end
+
   def test_index_is_skipped_if_skip_option_flag
     if PlaceUsingMongoidWithoutIndex.respond_to?(:index_options)
       result = PlaceUsingMongoidWithoutIndex.index_options.keys.flatten[0] == :coordinates

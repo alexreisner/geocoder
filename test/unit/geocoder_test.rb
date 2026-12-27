@@ -68,6 +68,12 @@ class GeocoderTest < GeocoderTestCase
     assert_equal "Geocoder::Result::Nominatim", v.result_class.to_s
   end
 
+  def test_geocode_with_custom_ip_lookup_param
+    v = PlaceWithCustomIpLookup.new("Example", "74.200.247.59")
+    v.geocode
+    assert_equal "Geocoder::Result::Freegeoip", v.result_class.to_s
+  end
+
   def test_reverse_geocode_with_custom_lookup_param
     v = PlaceReverseGeocodedWithCustomLookup.new(*reverse_geocoded_object_params(:msg))
     v.reverse_geocode
