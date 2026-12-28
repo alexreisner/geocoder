@@ -34,19 +34,20 @@ module Geocoder::Lookup
 
       case doc['error']
       when 'maximum number of queries per day exceeded'
-        raise_error Geocoder::OverQueryLimitError ||
-                    Geocoder.log(:warn, 'DB-API query limit exceeded.')
+        raise_error(Geocoder::OverQueryLimitError) ||
+          Geocoder.log(:warn, 'DB-API query limit exceeded.')
 
       when 'invalid API key'
-        raise_error Geocoder::InvalidApiKey ||
-                    Geocoder.log(:warn, 'Invalid DB-IP API key.')
+        raise_error(Geocoder::InvalidApiKey) ||
+          Geocoder.log(:warn, 'Invalid DB-IP API key.')
       when nil
-        [doc]
+        return [doc]
 
       else
-        raise_error Geocoder::Error ||
-                    Geocoder.log(:warn, "Request failed: #{doc['error']}")
+        raise_error(Geocoder::Error) ||
+          Geocoder.log(:warn, "Request failed: #{doc['error']}")
       end
+      return []
     end
   end
 end

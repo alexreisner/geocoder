@@ -1,4 +1,5 @@
 require 'test_helper'
+require 'tempfile'
 
 class DbIpComTest < GeocoderTestCase
   def configure_for_free_api_access
@@ -68,5 +69,20 @@ class DbIpComTest < GeocoderTestCase
     assert_raises Geocoder::Error do
       Geocoder::Lookup::DbIpCom.new.send(:results, Geocoder::Query.new('unknown error'))
     end
+  end
+
+  def test_logs_warning_when_errors_are_set_not_to_raise
+    configure_for_free_api_access
+    tempfile = Tempfile.new("log")
+    Geocoder.configure(logger: Logger.new(tempfile.path))
+
+    assert_equal [], Geocoder.search('quota exceeded', ip_address: true)
+    assert_equal [], Geocoder.search('invalid key', ip_address: true)
+    assert_equal [], Geocoder.search('unknown error', ip_address: true)
+
+    log = tempfile.read
+    assert_match(/DB-API query limit exceeded/, log)
+    assert_match(/Invalid DB-IP API key/, log)
+    assert_match(/Request failed: unknown error/, log)
   end
 end
