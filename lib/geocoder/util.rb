@@ -22,7 +22,7 @@ module Geocoder
     #
     def self.recursive_hash_merge(h1, h2)
       h1.merge!(h2) do |_key, oldval, newval|
-        oldval.is_a?(Hash) && newval.is_a?(Hash) ? self.recursive_hash_merge(oldval, newval) : newval
+        oldval.class == h1.class ? self.recursive_hash_merge(oldval, newval) : newval
       end
     end
   end
