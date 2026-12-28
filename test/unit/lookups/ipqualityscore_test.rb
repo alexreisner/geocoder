@@ -1,5 +1,6 @@
 # encoding: utf-8
 require 'test_helper'
+require 'tempfile'
 
 class IpqualityscoreTest < GeocoderTestCase
 
@@ -83,8 +84,22 @@ class IpqualityscoreTest < GeocoderTestCase
     end
   end
 
+  def test_logs_warning_when_errors_are_set_not_to_raise
+    tempfile = Tempfile.new("log")
+    Geocoder.configure(logger: Logger.new(tempfile.path))
+
+    Geocoder.search('invalid api key')
+    Geocoder.search('quota exceeded')
+    Geocoder.search('invalid request')
+
+    log = tempfile.read
+    assert_match(/IPQualityScore API error: invalid api key/, log)
+    assert_match(/IPQualityScore API error: query limit exceeded/, log)
+    assert_match(/IPQualityScore API error: invalid request/, log)
+  end
+
   def test_unsuccessful_response_without_raising_does_not_hit_cache
-    Geocoder.configure(cache: {}, always_raise: [])
+    Geocoder.configure(cache: {}, always_raise: [], logger: Logger.new(Tempfile.new("log").path))
     lookup = Geocoder::Lookup.get(:ipqualityscore)
 
     Geocoder.search('quota exceeded')

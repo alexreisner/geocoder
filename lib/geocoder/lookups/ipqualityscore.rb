@@ -34,14 +34,14 @@ module Geocoder::Lookup
 
       case doc['message']
       when /invalid (.*) key/i
-        raise_error Geocoder::InvalidApiKey ||
-                    Geocoder.log(:warn, "#{name} API error: invalid api key.")
+        raise_error(Geocoder::InvalidApiKey) ||
+          Geocoder.log(:warn, "#{name} API error: invalid api key.")
       when /insufficient credits/, /exceeded your request quota/
-        raise_error Geocoder::OverQueryLimitError ||
-                    Geocoder.log(:warn, "#{name} API error: query limit exceeded.")
+        raise_error(Geocoder::OverQueryLimitError) ||
+          Geocoder.log(:warn, "#{name} API error: query limit exceeded.")
       when /invalid (.*) address/i
-        raise_error Geocoder::InvalidRequest ||
-                    Geocoder.log(:warn, "#{name} API error: invalid request.")
+        raise_error(Geocoder::InvalidRequest) ||
+          Geocoder.log(:warn, "#{name} API error: invalid request.")
       end
 
       [doc]
