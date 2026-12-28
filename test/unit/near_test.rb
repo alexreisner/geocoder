@@ -112,9 +112,34 @@ class NearTest < GeocoderTestCase
 
     assert_no_match(/AS distance/, result[:select])
     assert_match(/AS calculated_distance/, result[:select])
-    assert_no_match(/\bdistance\b/, result[:order])
-    assert_match(/calculated_distance/, result[:order])
+    distance = PlaceWithCustomResultsHandling.distance_sql(1.0, 2.0)
+    assert_equal Arel.sql(distance).asc, result[:order]
     assert_no_consecutive_comma(result[:select])
+  end
+
+  def test_near_preserves_distance_order_when_active_record_replaces_the_select
+    omit("Requires a database connection") unless PlaceReverseGeocoded.respond_to?(:near)
+
+    PlaceReverseGeocoded.transaction do
+      farther = PlaceReverseGeocoded.new("Farther", 40.05, -74.0)
+      closer = PlaceReverseGeocoded.new("Closer", 40.01, -74.0)
+      farther.save!
+      closer.save!
+
+      places = PlaceReverseGeocoded.near([40.0, -74.0], 10)
+      assert_equal ["Closer", "Farther"], places.pluck(:name)
+      assert_equal [closer.id, farther.id], places.ids
+      assert_equal [farther.id], places.reverse_order.limit(1).ids
+      assert_equal 1, places.limit(1).count(:all)
+      raise ActiveRecord::Rollback
+    end
+  end
+
+  def test_near_scope_options_respects_explicit_order
+    ["name DESC", nil, false].each do |order|
+      result = Place.near_scope_options(1.0, 2.0, 5, :order => order)
+      assert_equal order, result[:order]
+    end
   end
 
   def test_near_scope_options_with_custom_bearing_column

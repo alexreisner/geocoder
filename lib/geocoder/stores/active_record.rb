@@ -164,7 +164,9 @@ module Geocoder::Store
                                    distance_column,
                                    bearing_column),
           :conditions => add_exclude_condition(conditions, options[:exclude]),
-          :order => options.include?(:order) ? options[:order] : "#{distance_column} ASC"
+          # Active Record can replace the SELECT list (e.g. for pluck or
+          # paginated eager loading), leaving the distance alias unavailable.
+          :order => options.fetch(:order) { Arel.sql(distance).asc }
         }
       end
 
