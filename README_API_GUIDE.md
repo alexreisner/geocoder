@@ -223,6 +223,23 @@ The [Google Places Search API](https://developers.google.com/maps/documentation/
 * **Terms of Service**: https://unwiredlabs.com/tos
 * **Limitations**: [Data licensed under Open Database License (ODbL) (you must provide attribution).](https://www.openstreetmap.org/copyright)
 
+### Mailwoman (`:mailwoman`)
+
+Open source, self-hosted postal-address parser and geocoder.
+
+* **API key**: optional (sent as the `X-API-Key` HTTP header when configured)
+* **Quota**: none (self-hosted service)
+* **Region**: world
+* **SSL support**: yes (`use_https: false` for plain HTTP on local instances)
+* **Extra query options**:
+    * `:limit` - maximum number of results to return
+    * `:bbox` (forward) - restrict results to a bounding box `[minLon, minLat, maxLon, maxLat]` or comma-separated string
+    * `:profile` (forward) - `'functional'` (default) or `'legal'`
+    * `:position_preference` (forward) - preferred coordinate placement class (`'entrance'`, `'rooftop'`, `'parcel'`, `'access'`)
+    * `:layers` (reverse) - Who's On First placetypes to keep (array or comma-separated string, e.g. `['locality', 'region', 'country']`)
+* **Documentation**: https://mailwoman.post/docs
+* **Notes**: Defaults to `localhost:9895`. Configure a local or remote instance with `host` (or `endpoint`): `Geocoder.configure(lookup: :mailwoman, use_https: false, mailwoman: {host: 'localhost:9895'})`.
+
 ### Mapbox (`:mapbox`)
 
 * **API key**: required

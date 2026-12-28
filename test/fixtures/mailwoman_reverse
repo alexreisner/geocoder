@@ -1,0 +1,43 @@
+{
+  "lat": 45.423733,
+  "lon": -75.676333,
+  "containment": "polygon",
+  "hierarchy": [
+    {
+      "id": 85869245,
+      "name": "Sandy Hill",
+      "placetype": "neighbourhood",
+      "country": "CA",
+      "lat": 45.4241,
+      "lon": -75.6793,
+      "distanceKm": 0.24
+    },
+    {
+      "id": 101736545,
+      "name": "Ottawa",
+      "placetype": "locality",
+      "country": "CA",
+      "lat": 45.4215,
+      "lon": -75.6972,
+      "distanceKm": 1.65
+    },
+    {
+      "id": 85682057,
+      "name": "Ontario",
+      "placetype": "region",
+      "country": "CA",
+      "lat": 50.0007,
+      "lon": -86.0009,
+      "distanceKm": 920.5
+    },
+    {
+      "id": 85633041,
+      "name": "Canada",
+      "placetype": "country",
+      "country": "CA",
+      "lat": 56.1304,
+      "lon": -106.3468,
+      "distanceKm": 2520.0
+    }
+  ]
+}
