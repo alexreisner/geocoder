@@ -46,6 +46,7 @@ module Geocoder::Lookup
         when "Unknown error - Please try again after some time"
           raise_error(Geocoder::InvalidRequest, doc['error'])
         end
+        return [] if doc['error']
       end
 
       doc.is_a?(Array) ? doc : [doc]

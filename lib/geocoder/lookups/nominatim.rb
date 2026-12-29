@@ -38,7 +38,9 @@ module Geocoder::Lookup
 
     def results(query)
       return [] unless doc = fetch_data(query)
-      doc.is_a?(Array) ? doc : [doc]
+      return doc if doc.is_a?(Array)
+      # eg: {"error": "Unable to geocode"} when there is nothing at the coordinates
+      doc['error'] ? [] : [doc]
     end
 
     def parse_raw_data(raw_data)
