@@ -45,6 +45,7 @@ module Geocoder
         :nominatim,
         :mapbox,
         :mapquest,
+        :mapricot,
         :uk_ordnance_survey_names,
         :opencagedata,
         :pelias,
