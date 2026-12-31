@@ -36,4 +36,18 @@ class ProxyTest < GeocoderTestCase
     lookup = Geocoder::Lookup::Google.new
     assert lookup.send(:http_client).proxy_class?
   end
+
+  def test_uses_proxy_host_and_port_when_scheme_differs_from_protocol
+    Geocoder.configure(:https_proxy => 'http://localhost:3128')
+    Geocoder.configure(:use_https => true)
+    client = Geocoder::Lookup::Google.new.send(:http_client)
+    assert_equal ['localhost', 3128], [client.proxy_address, client.proxy_port]
+  end
+
+  def test_accepts_proxy_host_starting_with_protocol_name
+    Geocoder.configure(:http_proxy => 'http-proxy.example.com:3128')
+    Geocoder.configure(:use_https => false)
+    client = Geocoder::Lookup::Bing.new.send(:http_client)
+    assert_equal ['http-proxy.example.com', 3128], [client.proxy_address, client.proxy_port]
+  end
 end
