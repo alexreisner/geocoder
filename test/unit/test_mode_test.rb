@@ -44,12 +44,13 @@ class TestModeTest < GeocoderTestCase
   end
 
   def test_search_with_custom_attributes
-    custom_attributes = mock_attributes.merge(:custom => 'NY, NY')
+    custom_attributes = mock_attributes.merge(:custom => 'NY, NY', 'is_capital' => false)
     Geocoder::Lookup::Test.add_stub("New York, NY", [custom_attributes])
 
     result = Geocoder.search("New York, NY").first
 
     assert_equal 'NY, NY', result.custom
+    assert_equal false, result.is_capital
   end
 
   def test_search_with_invalid_address_stub
