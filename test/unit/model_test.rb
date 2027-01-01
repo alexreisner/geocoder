@@ -44,4 +44,67 @@ class ModelTest < GeocoderTestCase
     PlaceReverseGeocoded.reverse_geocoded_by :latitude, :longitude, ip_lookup: :freegeoip
     assert_equal :freegeoip, PlaceReverseGeocoded.geocoder_options[:ip_lookup]
   end
+
+  def test_reverse_geocoded_by_keeps_units_and_method_of_geocoded_by
+    model = Class.new(Place) do
+      geocoded_by :address, units: :km, method: :spherical
+      reverse_geocoded_by :latitude, :longitude
+    end
+    place = model.new("Equator", "")
+    place.latitude  = 0
+    place.longitude = 0
+    assert_equal 111, place.distance_to([0,1]).round
+    assert_equal :spherical, model.geocoder_options[:method]
+  end
+
+  def test_last_given_units_are_used
+    model = Class.new(Place) do
+      geocoded_by :address, units: :km
+      reverse_geocoded_by :latitude, :longitude, units: :nm
+    end
+    assert_equal :nm, model.geocoder_options[:units]
+  end
+
+  def test_geocode_uses_lookup_options_of_geocoded_by
+    model = Class.new(Place) do
+      geocoded_by :address, lookup: :google, language: :de, params: {region: "de"}
+      reverse_geocoded_by :latitude, :longitude
+    end
+    place = model.new("Berlin", "Berlin")
+    assert_equal({lookup: :google, ip_lookup: nil, language: :de, params: {region: "de"}},
+      options_for_search { place.geocode })
+    place.latitude, place.longitude = 52.5, 13.4
+    assert_equal({lookup: nil, ip_lookup: nil, language: nil, params: nil},
+      options_for_search { place.reverse_geocode })
+  end
+
+  def test_different_lookups_for_geocoded_by_and_reverse_geocoded_by
+    [false, true].each do |reverse_first|
+      model = Class.new(Place) do
+        forward = lambda { geocoded_by :address, lookup: :google }
+        reverse = lambda { reverse_geocoded_by :latitude, :longitude, lookup: lambda { |_| :photon } }
+        (reverse_first ? [reverse, forward] : [forward, reverse]).each(&:call)
+      end
+      place = model.new("Berlin", "Berlin")
+      assert_equal :google, options_for_search { place.geocode }[:lookup]
+      place.latitude, place.longitude = 52.5, 13.4
+      assert_equal :photon, options_for_search { place.reverse_geocode }[:lookup]
+    end
+  end
+
+
+  private # ------------------------------------------------------------------
+
+  ##
+  # The options which are passed to Geocoder.search within the given block.
+  #
+  def options_for_search
+    options = nil
+    search = Geocoder.method(:search)
+    Geocoder.define_singleton_method(:search) { |_, opts| options = opts; [] }
+    yield
+    options
+  ensure
+    Geocoder.define_singleton_method(:search, search)
+  end
 end

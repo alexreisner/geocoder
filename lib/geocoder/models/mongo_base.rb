@@ -52,7 +52,7 @@ module Geocoder
           require "geocoder/stores/#{geocoder_file_name}"
           include Geocoder::Store.const_get(geocoder_module_name)
         end
-        @geocoder_options.merge! options
+        merge_geocoder_options(options)
       end
 
       def geocoder_initialized?

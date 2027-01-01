@@ -32,7 +32,21 @@ module Geocoder
           require "geocoder/stores/#{geocoder_file_name}"
           include Geocoder::Store.const_get(geocoder_module_name)
         end
-        @geocoder_options.merge! options
+        merge_geocoder_options(options)
+      end
+
+      ##
+      # Store the options of a geocoded_by or reverse_geocoded_by call. A model
+      # can have both, and the second must not drop what the first was given.
+      #
+      def merge_geocoder_options(options)
+        @geocoder_options.merge!(options) do |key,old,new|
+          # one setting for the whole model: keep it if not given again
+          [:units, :method].include?(key) && new.nil? ? old : new
+        end
+        # settings for the lookup can differ, so also keep each call's own
+        key = options[:reverse_geocode] ? :reverse_geocode_options : :geocode_options
+        @geocoder_options[key] = options
       end
     end
   end
