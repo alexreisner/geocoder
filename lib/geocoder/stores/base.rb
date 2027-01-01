@@ -90,9 +90,13 @@ module Geocoder
           return
         end
 
+        # options given to geocoded_by or reverse_geocoded_by itself come first
+        own_options_key = reverse ? :reverse_geocode_options : :geocode_options
+        own_options = options.fetch(own_options_key, {})
+
         query_options = [:lookup, :ip_lookup, :language, :params].inject({}) do |hash, key|
           if options.has_key?(key)
-            val = options[key]
+            val = own_options[key].nil? ? options[key] : own_options[key]
             hash[key] = val.respond_to?(:call) ? val.call(self) : val
           end
           hash
