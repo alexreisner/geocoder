@@ -11,7 +11,7 @@ module Geocoder
         end
 
         define_method(attr) do
-          @data[attr.to_s] || @data[attr.to_sym]
+          @data.fetch(attr.to_s) { @data[attr.to_sym] }
         end
       end
 
