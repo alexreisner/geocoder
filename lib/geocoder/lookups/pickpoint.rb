@@ -33,9 +33,11 @@ module Geocoder::Lookup
 
       if !doc.is_a?(Array) && doc['message'] == 'Unauthorized'
         raise_error(Geocoder::InvalidApiKey, 'Unauthorized')
+        return []
       end
 
-      doc.is_a?(Array) ? doc : [doc]
+      return doc if doc.is_a?(Array)
+      doc['error'] ? [] : [doc]
     end
   end
 end

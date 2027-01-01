@@ -25,6 +25,14 @@ class PickpointTest < GeocoderTestCase
     assert_match(/key=pickpoint-api-key/, query.url)
   end
 
+  def test_no_result_when_unable_to_geocode
+    assert_equal [], Geocoder.search("unable to geocode")
+  end
+
+  def test_no_result_with_invalid_api_key
+    assert_equal [], Geocoder.search("invalid api key")
+  end
+
   def test_raises_exception_with_invalid_api_key
     Geocoder.configure(always_raise: [Geocoder::InvalidApiKey])
     assert_raises Geocoder::InvalidApiKey do

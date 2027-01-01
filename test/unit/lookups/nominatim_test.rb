@@ -35,6 +35,10 @@ class NominatimTest < GeocoderTestCase
     assert_equal "Kunibertsviertel", result.neighbourhood
   end
 
+  def test_no_result_when_unable_to_geocode
+    assert_equal [], Geocoder.search("unable to geocode")
+  end
+
   def test_host_configuration
     Geocoder.configure(nominatim: {host: "local.com"})
     query = Geocoder::Query.new("Bluffton, SC")
