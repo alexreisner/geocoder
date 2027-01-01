@@ -27,6 +27,7 @@ class IpAddressTest < GeocoderTestCase
     assert Geocoder::IpAddress.new("172.19.0.1").internal?
     assert Geocoder::IpAddress.new("10.100.100.1").internal?
     assert Geocoder::IpAddress.new("192.168.0.1").internal?
+    assert Geocoder::IpAddress.new("fd12:3456:789a:1::1").internal?
     assert !Geocoder::IpAddress.new("232.65.123.234").internal?
     assert !Geocoder::IpAddress.new("[3ffe:0b00:000:0000:0001:0000:0000:000a]:80").internal?
     assert !Geocoder::IpAddress.new("127 Main St.").internal?
@@ -55,6 +56,14 @@ class IpAddressTest < GeocoderTestCase
     assert Geocoder::IpAddress.new("172.19.0.1").private?
     assert Geocoder::IpAddress.new("10.100.100.1").private?
     assert Geocoder::IpAddress.new("192.168.0.1").private?
+    assert Geocoder::IpAddress.new("fc00::").private?
+    assert Geocoder::IpAddress.new("fd12:3456:789a:1::1").private?
+    assert Geocoder::IpAddress.new("[fd12:3456:789a:1::1]:80").private?
+    assert Geocoder::IpAddress.new(IPAddr.new("fd12:3456:789a:1::1")).private?
+    assert Geocoder::IpAddress.new("fdff:ffff:ffff:ffff:ffff:ffff:ffff:ffff").private?
+    assert !Geocoder::IpAddress.new("fbff:ffff:ffff:ffff:ffff:ffff:ffff:ffff").private?
+    assert !Geocoder::IpAddress.new("fe00::").private?
+    assert !Geocoder::IpAddress.new("fe80::1").private?
     assert !Geocoder::IpAddress.new("0.0.0.0").private?
     assert !Geocoder::IpAddress.new("127.0.0.1").private?
     assert !Geocoder::IpAddress.new("::1").private?

@@ -55,6 +55,7 @@ class QueryTest < GeocoderTestCase
     assert Geocoder::Query.new("172.19.0.1").internal_ip_address?
     assert Geocoder::Query.new("10.100.100.1").internal_ip_address?
     assert Geocoder::Query.new("192.168.0.1").internal_ip_address?
+    assert Geocoder::Query.new("fd12:3456:789a:1::1").internal_ip_address?
     assert !Geocoder::Query.new("232.65.123.234").internal_ip_address?
   end
 
@@ -67,6 +68,7 @@ class QueryTest < GeocoderTestCase
     assert Geocoder::Query.new("172.19.0.1").private_ip_address?
     assert Geocoder::Query.new("10.100.100.1").private_ip_address?
     assert Geocoder::Query.new("192.168.0.1").private_ip_address?
+    assert Geocoder::Query.new("fd12:3456:789a:1::1").private_ip_address?
     assert !Geocoder::Query.new("127.0.0.1").private_ip_address?
     assert !Geocoder::Query.new("232.65.123.234").private_ip_address?
   end
