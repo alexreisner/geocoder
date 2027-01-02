@@ -128,7 +128,7 @@ module Geocoder
       @data[:distances] = :linear  # :linear or :spherical
 
       # Set the default values for the caching mechanism
-      # By default, the cache keys will not expire as IP addresses and phyiscal
+      # By default, the cache keys will not expire as IP addresses and physical
       # addresses will rarely change.
       @data[:cache]        = nil   # cache object (must respond to #[], #[]=, and optionally #keys)
       @data[:cache_prefix] = nil   # - DEPRECATED - prefix (string) to use for all cache keys
