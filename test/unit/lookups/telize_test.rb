@@ -88,4 +88,17 @@ class TelizeTest < GeocoderTestCase
     assert qurl.include?("rapidapi-key")
     assert !key.include?("rapidapi-key")
   end
+
+  def test_cache_key_with_custom_host
+    Geocoder.configure(telize: {host: "example.com"})
+    lookup = Geocoder::Lookup.get(:telize)
+    query = Geocoder::Query.new("8.8.8.8")
+    assert_equal "https://example.com/location/8.8.8.8", lookup.send(:cache_key, query)
+  end
+
+  def test_second_request_to_custom_host_is_cache_hit
+    Geocoder.configure(cache: {}, telize: {host: "example.com"})
+    assert !Geocoder.search("74.200.247.59").first.cache_hit
+    assert Geocoder.search("74.200.247.59").first.cache_hit
+  end
 end

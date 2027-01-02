@@ -30,7 +30,8 @@ module Geocoder::Lookup
     private # ---------------------------------------------------------------
 
     def cache_key(query)
-      query_url(query)[/(.*)\?.*/, 1]
+      # the URL of a custom host has no query string
+      query_url(query).sub(/\?.*/, '')
     end
 
     def results(query)
