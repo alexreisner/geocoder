@@ -261,7 +261,7 @@ module Geocoder::Store
       end
 
       ##
-      # Use OID type when running in PosgreSQL
+      # Use OID type when running in PostgreSQL
       #
       def null_value
         using_postgres? ? 'NULL::text' : 'NULL'
